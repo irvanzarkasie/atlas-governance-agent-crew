@@ -103,7 +103,7 @@ def poll_kickoff(app_url: str, api_key: str, verify_tls: bool, query: str, polls
     kickoff = requests.post(
         app_url.rstrip("/") + "/api/workflow/kickoff",
         headers=headers,
-        json={"inputs": {"query": query}},
+        json={"inputs": {"user_input": query, "context": ""}},
         timeout=120,
         verify=verify_tls,
     )

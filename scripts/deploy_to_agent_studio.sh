@@ -43,7 +43,7 @@ else
 
 Template imported. Finish in Agent Studio UI:
   ${CAI_WORKBENCH_HOST}/izarkasie/agent-studio-izarkasie/
-  → Workflows → Templates → "Atlas Governance Agent" → Create workflow → Deploy
+  → Workflows → Templates → "Atlas Governance Agent Crew" → Create workflow → Deploy
 
 For GitHub deploy (HA application endpoint):
   1. Push artifact/ to a Git repo root (see README)
