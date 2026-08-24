@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Regenerate CollatedInput (Phase 0) then re-apply ported Atlas tool implementations.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ARTIFACT="$ROOT/artifact"
+PORTED="$ROOT/portable_tools"
+
+if command -v crewai-to-collated >/dev/null 2>&1; then
+  crewai-to-collated \
+    --config-dir "$ROOT/config" \
+    --crew-spec "$ROOT/crew_specs/atlas_governance.yaml" \
+    -o "$ARTIFACT"
+  echo "CollatedInput regenerated."
+else
+  echo "crewai-to-collated not installed — skipping Phase 0."
+fi
+
+# Phase 1: overlay ported tools (crewai-to-collated writes stubs)
+rsync -a "$PORTED/" "$ARTIFACT/studio-data/workflows/atlas_governance/"
+
+if command -v validate-artifact >/dev/null 2>&1; then
+  validate-artifact --root "$ARTIFACT"
+fi
+
+python "$ARTIFACT/studio-data/workflows/atlas_governance/tools/search_atlas_assets/tool.py" \
+  --user-params '{"mock_mode": true}' \
+  --tool-params '{"query":"bumn_portfolio"}'
+
+python "$ARTIFACT/studio-data/workflows/atlas_governance/tools/get_entity_details/tool.py" \
+  --user-params '{"mock_mode": true}' \
+  --tool-params '{"type_name":"hive_table","qualified_name":"danantara_demo.bumn_portfolio@primary"}'
+
+python "$ARTIFACT/studio-data/workflows/atlas_governance/tools/inspect_lineage/tool.py" \
+  --user-params '{"mock_mode": true}' \
+  --tool-params '{"type_name":"hive_table","qualified_name":"danantara_demo.bumn_portfolio@primary"}'
+
+echo "Artifact ready at $ARTIFACT"

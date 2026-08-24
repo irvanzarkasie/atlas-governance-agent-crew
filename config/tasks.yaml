@@ -1,0 +1,30 @@
+search_assets_task:
+  description: |
+    Search CDP Atlas for assets related to: "{query}".
+    Use search_atlas_assets with relevant keywords and optional type filters
+    (hive_table, ml_model_build, ml_model_deployment, kafka_topic, danantara_agent, danantara_notebook).
+    Return a ranked shortlist with typeName, qualifiedName, name, and why each match is relevant.
+  expected_output: |
+    JSON-friendly shortlist of 1-10 Atlas entities with typeName, qualifiedName, name, and relevance notes.
+    If nothing matches, state that clearly with the queries attempted.
+
+inspect_metadata_task:
+  description: |
+    For the top assets from search related to "{query}", call get_entity_details and inspect_lineage.
+    Summarize schema/relationship hints, classifications, upstream/downstream dependencies, and impact notes.
+    Prefer danantara_demo.* tables and danantara-portfolio-risk ML assets when present.
+  expected_output: |
+    Structured inspection report per asset: metadata highlights, lineage nodes/edges or fallback relationships,
+    and governance observations (PII tags, model lineage, Kafka flows).
+
+compose_answer_task:
+  description: |
+    Write the final natural-language answer for: "{query}".
+    Use only findings from prior tasks. Include asset names, types, and lineage impact in plain language.
+    If the user asked about impact of a change, emphasize downstream consumers.
+  expected_output: |
+    A clear governance answer (250-500 words) with:
+    - Direct answer to the question
+    - Referenced assets (typeName + qualifiedName)
+    - Lineage / impact summary
+    - Suggested next steps for stewards (optional, brief)

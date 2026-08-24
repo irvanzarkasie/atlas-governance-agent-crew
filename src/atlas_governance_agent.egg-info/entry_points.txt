@@ -1,0 +1,2 @@
+[console_scripts]
+atlas-governance = atlas_governance.main:run
