@@ -39,6 +39,10 @@ if __name__ == "__main__":
     parser.add_argument("--user-params", required=True)
     parser.add_argument("--tool-params", required=True)
     cli = parser.parse_args()
-    cfg = UserParameters(**json.loads(cli.user_params))
-    params = ToolParameters(**json.loads(cli.tool_params))
-    print(OUTPUT_KEY, run_tool(cfg, params))
+    try:
+        cfg = UserParameters(**json.loads(cli.user_params))
+        params = ToolParameters(**json.loads(cli.tool_params))
+        print(OUTPUT_KEY, run_tool(cfg, params))
+    except Exception as exc:
+        print(OUTPUT_KEY, dumps({"error": type(exc).__name__, "message": str(exc)}))
+        sys.exit(1)
