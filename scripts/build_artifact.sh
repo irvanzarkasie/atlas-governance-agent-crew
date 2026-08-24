@@ -34,4 +34,9 @@ python "$ARTIFACT/studio-data/workflows/atlas_governance/tools/inspect_lineage/t
   --user-params '{"mock_mode": true}' \
   --tool-params '{"type_name":"hive_table","qualified_name":"danantara_demo.bumn_portfolio@primary"}'
 
-echo "Artifact ready at $ARTIFACT"
+# Agent Studio GitHub deploy clones repo root — mirror artifact layout there.
+cp "$ARTIFACT/workflow.yaml" "$ARTIFACT/collated_input.json" "$ROOT/"
+rsync -a --delete --exclude '__pycache__' \
+  "$ARTIFACT/studio-data/" "$ROOT/studio-data/"
+
+echo "Artifact ready at $ARTIFACT (mirrored to repo root for GitHub deploy)"
