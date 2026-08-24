@@ -2,7 +2,7 @@
   "workflow_target": {
     "type": "github",
     "github_url": "https://github.com/irvanzarkasie/atlas-governance-agent-crew.git",
-    "workflow_name": "Atlas Governance Agent"
+    "workflow_name": "Atlas Governance Agent Crew"
   },
   "deployment_target": {
     "type": "workbench_model",

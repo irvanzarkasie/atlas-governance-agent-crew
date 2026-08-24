@@ -42,11 +42,11 @@ def apply_tool_config(config: dict, collated: dict) -> dict[str, dict[str, str]]
         sys.exit(1)
 
     tool_config: dict[str, dict[str, str]] = {}
-    tool_user_parameters: dict[str, str] = {}
+    tool_user_parameters: dict[str, dict[str, dict[str, str]]] = {}
     for tool in collated.get("tool_instances", []):
         tool_id = tool["id"]
         tool_config[tool_id] = dict(params)
-        tool_user_parameters[tool_id] = json.dumps(params)
+        tool_user_parameters[tool_id] = {"parameters": dict(params)}
 
     deployment_config = config.setdefault("deployment_config", {})
     deployment_config["tool_config"] = tool_config

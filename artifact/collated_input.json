@@ -121,7 +121,7 @@
   ],
   "workflow": {
     "id": "0f085204-d811-498f-9920-10897da177bc",
-    "name": "Atlas Governance Agent",
+    "name": "Atlas Governance Agent Crew",
     "description": "Natural-language interface for searching, identifying, and inspecting lakehouse asset metadata and lineage from CDP Atlas (Danantara TR-057).",
     "crew_ai_process": "sequential",
     "agent_ids": [
