@@ -5,14 +5,10 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-WORKFLOW_ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(WORKFLOW_ROOT))
-
-from lib.atlas_client import AtlasClient, AtlasSettings, dumps  # noqa: E402
+from atlas_client import AtlasClient, AtlasSettings, dumps
 
 
 class UserParameters(BaseModel):

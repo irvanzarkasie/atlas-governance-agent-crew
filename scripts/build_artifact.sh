@@ -18,6 +18,12 @@ fi
 # Phase 1: overlay ported tools (crewai-to-collated writes stubs)
 rsync -a "$PORTED/" "$ARTIFACT/studio-data/workflows/atlas_governance/"
 
+# Agent Studio runs each tool from an isolated /tool/ directory — bundle atlas_client locally.
+ATLAS_LIB="$PORTED/lib/atlas_client.py"
+for tool_dir in "$ARTIFACT/studio-data/workflows/atlas_governance/tools/"*/; do
+  cp "$ATLAS_LIB" "$tool_dir/atlas_client.py"
+done
+
 if command -v validate-artifact >/dev/null 2>&1; then
   validate-artifact --root "$ARTIFACT"
 fi

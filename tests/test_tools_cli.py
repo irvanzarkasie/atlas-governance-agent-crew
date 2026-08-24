@@ -49,3 +49,26 @@ def test_lineage_tool_cli():
         {"type_name": "hive_table", "qualified_name": "danantara_demo.bumn_portfolio@primary"},
     )
     assert "tool_output" in out
+
+
+def test_search_tool_agent_studio_sandbox_layout(tmp_path):
+    """Agent Studio copies only tool.py + siblings into /tool/, not workflow lib/."""
+    tool_dir = TOOL_ROOT / "search_atlas_assets"
+    for name in ("tool.py", "atlas_client.py", "requirements.txt"):
+        (tmp_path / name).write_text((tool_dir / name).read_text())
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(tmp_path / "tool.py"),
+            "--user-params",
+            json.dumps({"mock_mode": True}),
+            "--tool-params",
+            json.dumps({"query": "danantara"}),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=tmp_path,
+        check=True,
+    )
+    assert "tool_output" in proc.stdout
+    assert "entities" in proc.stdout
