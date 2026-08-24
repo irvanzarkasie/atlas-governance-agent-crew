@@ -29,12 +29,14 @@ import-workflow-template \
 
 if [[ -n "${GITHUB_WORKFLOW_URL:-}" ]]; then
   echo "== GitHub deploy (production endpoint) =="
-  deploy-workflow \
+  : "${CDP_WORKLOAD_PASSWORD:?Set CDP_WORKLOAD_PASSWORD for Atlas tool user parameters}"
+  python scripts/redeploy_with_tool_params.py \
     --config deployment-config.json \
     --collated artifact/collated_input.json \
     --agent-studio-url "$AGENT_STUDIO_URL" \
     --api-key "$CDSW_APIV2_KEY" \
-    --wait 120 \
+    --wait 180 \
+    --test-kickoff \
     --insecure
 else
   cat <<EOF

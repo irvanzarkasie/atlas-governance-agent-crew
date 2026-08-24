@@ -22,6 +22,9 @@ if command -v validate-artifact >/dev/null 2>&1; then
   validate-artifact --root "$ARTIFACT"
 fi
 
+# Register Atlas UserParameters in tool_metadata (required for deploy-time tool config).
+python "$ROOT/scripts/patch_tool_user_params.py" "$ARTIFACT/collated_input.json"
+
 # Patch random Phase-0 LLM UUIDs with workbench-registered model IDs (fixes agent stall).
 if [[ -n "${AGENT_STUDIO_URL:-}" && -n "${CDSW_APIV2_KEY:-}" ]]; then
   PATCH_ARGS=(--insecure)
