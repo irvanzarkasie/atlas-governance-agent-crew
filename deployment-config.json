@@ -27,7 +27,8 @@
     "mcp_config": {},
     "llm_config": {},
     "environment": {
-      "ATLAS_BASE_URL": "https://irz-tstenv04-datalake-gateway.irz-tste.a465-9q4k.cloudera.site/irz-tstenv04-datalake/cdp-proxy-api/atlas/api/atlas"
+      "ATLAS_BASE_URL": "https://irz-tstenv04-datalake-gateway.irz-tste.a465-9q4k.cloudera.site/irz-tstenv04-datalake/cdp-proxy-api/atlas/api/atlas",
+      "CDP_WORKLOAD_USERNAME": "izarkasie"
     }
   }
 }

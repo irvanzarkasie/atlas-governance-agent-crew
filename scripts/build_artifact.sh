@@ -22,6 +22,12 @@ if command -v validate-artifact >/dev/null 2>&1; then
   validate-artifact --root "$ARTIFACT"
 fi
 
+# Patch random Phase-0 LLM UUIDs with workbench-registered model IDs (fixes agent stall).
+if [[ -n "${AGENT_STUDIO_URL:-}" && -n "${CDSW_APIV2_KEY:-}" ]]; then
+  PATCH_ARGS=(--insecure)
+  python "$ROOT/scripts/patch_workbench_llm_ids.py" "${PATCH_ARGS[@]}" "$ARTIFACT/collated_input.json"
+fi
+
 python "$ARTIFACT/studio-data/workflows/atlas_governance/tools/search_atlas_assets/tool.py" \
   --user-params '{"mock_mode": true}' \
   --tool-params '{"query":"bumn_portfolio"}'
