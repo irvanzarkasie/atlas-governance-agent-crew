@@ -13,7 +13,7 @@
   ],
   "tool_instances": [
     {
-      "id": "1bc7ab6c-ab0e-4fba-b1d9-eb7aee0ff5c2",
+      "id": "dcab08fa-96fb-4bae-b8c9-3d1b7d520f14",
       "name": "Search Atlas Assets",
       "python_code_file_name": "tool.py",
       "python_requirements_file_name": "requirements.txt",
@@ -23,7 +23,7 @@
       "is_venv_tool": true
     },
     {
-      "id": "df5bb5d5-f0f4-4828-a772-9015d065ee1e",
+      "id": "87b39102-961e-4c36-b755-c788c7c72cc1",
       "name": "Get Entity Details",
       "python_code_file_name": "tool.py",
       "python_requirements_file_name": "requirements.txt",
@@ -33,7 +33,7 @@
       "is_venv_tool": true
     },
     {
-      "id": "1e6a3e82-2c87-4497-981e-05044d373655",
+      "id": "b9354440-5642-4f41-b27d-3802bc3804f2",
       "name": "Inspect Lineage",
       "python_code_file_name": "tool.py",
       "python_requirements_file_name": "requirements.txt",
@@ -46,7 +46,7 @@
   "mcp_instances": [],
   "agents": [
     {
-      "id": "9234f394-62d3-43e8-af6e-1a0d1ec0beef",
+      "id": "0af70970-e7d3-4c86-a89e-67e160abfa39",
       "name": "Atlas Catalog Searcher",
       "llm_provider_model_id": "8cbd717d-38a0-42b2-b438-0aac234b52a3",
       "crew_ai_role": "Atlas Catalog Search Specialist",
@@ -58,13 +58,13 @@
       "crew_ai_temperature": 0.2,
       "crew_ai_max_iter": 15,
       "tool_instance_ids": [
-        "1bc7ab6c-ab0e-4fba-b1d9-eb7aee0ff5c2"
+        "dcab08fa-96fb-4bae-b8c9-3d1b7d520f14"
       ],
       "mcp_instance_ids": [],
       "agent_image_uri": null
     },
     {
-      "id": "bdb31ee6-26d0-44af-bb99-d200002d26ee",
+      "id": "39292607-fca7-4910-9d93-b0129ce89433",
       "name": "Atlas Metadata Inspector",
       "llm_provider_model_id": "8cbd717d-38a0-42b2-b438-0aac234b52a3",
       "crew_ai_role": "Atlas Metadata & Lineage Inspector",
@@ -76,14 +76,14 @@
       "crew_ai_temperature": 0.2,
       "crew_ai_max_iter": 15,
       "tool_instance_ids": [
-        "df5bb5d5-f0f4-4828-a772-9015d065ee1e",
-        "1e6a3e82-2c87-4497-981e-05044d373655"
+        "87b39102-961e-4c36-b755-c788c7c72cc1",
+        "b9354440-5642-4f41-b27d-3802bc3804f2"
       ],
       "mcp_instance_ids": [],
       "agent_image_uri": null
     },
     {
-      "id": "694f0f53-0a49-465a-a991-559c1a4a82ae",
+      "id": "5c957e98-44bc-4492-bfa2-58d696e42eb9",
       "name": "Governance Advisor",
       "llm_provider_model_id": "8cbd717d-38a0-42b2-b438-0aac234b52a3",
       "crew_ai_role": "Data Governance Advisor",
@@ -101,38 +101,38 @@
   ],
   "tasks": [
     {
-      "id": "3c5107ed-6978-497d-a007-97fd7e69ac41",
+      "id": "cdd9b7ac-923d-48ad-b647-828c64f7c0b6",
       "description": "Search CDP Atlas for assets related to: \"{query}\".\nUse search_atlas_assets with relevant keywords and optional type filters\n(hive_table, ml_model_build, ml_model_deployment, kafka_topic, danantara_agent, danantara_notebook).\nReturn a ranked shortlist with typeName, qualifiedName, name, and why each match is relevant.",
       "expected_output": "JSON-friendly shortlist of 1-10 Atlas entities with typeName, qualifiedName, name, and relevance notes.\nIf nothing matches, state that clearly with the queries attempted.",
-      "assigned_agent_id": "9234f394-62d3-43e8-af6e-1a0d1ec0beef"
+      "assigned_agent_id": "0af70970-e7d3-4c86-a89e-67e160abfa39"
     },
     {
-      "id": "4cc65655-3b28-41ac-95ac-5da83b27081c",
+      "id": "5f960672-62ea-4576-9233-f103c0dda507",
       "description": "For the top assets from search related to \"{query}\", call get_entity_details and inspect_lineage.\nSummarize schema/relationship hints, classifications, upstream/downstream dependencies, and impact notes.\nPrefer danantara_demo.* tables and danantara-portfolio-risk ML assets when present.",
       "expected_output": "Structured inspection report per asset: metadata highlights, lineage nodes/edges or fallback relationships,\nand governance observations (PII tags, model lineage, Kafka flows).",
-      "assigned_agent_id": "bdb31ee6-26d0-44af-bb99-d200002d26ee"
+      "assigned_agent_id": "39292607-fca7-4910-9d93-b0129ce89433"
     },
     {
-      "id": "5166f7b9-0784-4fec-9859-c71ed93b1cab",
+      "id": "391da225-439a-455d-913e-c0af21def5c6",
       "description": "Write the final natural-language answer for: \"{query}\".\nUse only findings from prior tasks. Include asset names, types, and lineage impact in plain language.\nIf the user asked about impact of a change, emphasize downstream consumers.",
       "expected_output": "A clear governance answer (250-500 words) with:\n- Direct answer to the question\n- Referenced assets (typeName + qualifiedName)\n- Lineage / impact summary\n- Suggested next steps for stewards (optional, brief)",
-      "assigned_agent_id": "694f0f53-0a49-465a-a991-559c1a4a82ae"
+      "assigned_agent_id": "5c957e98-44bc-4492-bfa2-58d696e42eb9"
     }
   ],
   "workflow": {
-    "id": "c183177b-4bf0-49a5-be81-b5313769b736",
-    "name": "Atlas Governance Agent Crew",
+    "id": "f1e53c0c-54c3-439e-8812-1e76109837c5",
+    "name": "Atlas Governance Agent GitOps",
     "description": "Natural-language interface for searching, identifying, and inspecting lakehouse asset metadata and lineage from CDP Atlas (Danantara TR-057).",
     "crew_ai_process": "sequential",
     "agent_ids": [
-      "9234f394-62d3-43e8-af6e-1a0d1ec0beef",
-      "bdb31ee6-26d0-44af-bb99-d200002d26ee",
-      "694f0f53-0a49-465a-a991-559c1a4a82ae"
+      "0af70970-e7d3-4c86-a89e-67e160abfa39",
+      "39292607-fca7-4910-9d93-b0129ce89433",
+      "5c957e98-44bc-4492-bfa2-58d696e42eb9"
     ],
     "task_ids": [
-      "3c5107ed-6978-497d-a007-97fd7e69ac41",
-      "4cc65655-3b28-41ac-95ac-5da83b27081c",
-      "5166f7b9-0784-4fec-9859-c71ed93b1cab"
+      "cdd9b7ac-923d-48ad-b647-828c64f7c0b6",
+      "5f960672-62ea-4576-9233-f103c0dda507",
+      "391da225-439a-455d-913e-c0af21def5c6"
     ],
     "manager_agent_id": null,
     "llm_provider_model_id": null,

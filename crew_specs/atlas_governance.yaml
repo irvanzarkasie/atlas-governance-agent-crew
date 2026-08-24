@@ -10,7 +10,7 @@
 
 workflow:
   slug: atlas_governance
-  name: Atlas Governance Agent Crew
+  name: Atlas Governance Agent GitOps
   description: >
     Natural-language interface for searching, identifying, and inspecting
     lakehouse asset metadata and lineage from CDP Atlas (Danantara TR-057).
