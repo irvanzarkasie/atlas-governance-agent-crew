@@ -32,9 +32,7 @@ def run(argv: list[str] | None = None) -> int:
         parser.error("Provide a query argument or set ATLAS_GOVERNANCE_QUERY")
 
     crew = build_crew()
-    result = crew.kickoff(
-        inputs={"user_input": query, "query": query, "context": ""},
-    )
+    result = crew.kickoff(inputs={"query": query})
     print(result)
     return 0
 
